@@ -38,3 +38,4 @@ Then open **`http://localhost:7860/client/`** (or the URL printed in the termina
 - `.env.example` — Environment variable template (`GOOGLE_API_KEY`, `GEMINI_VOICE`, `GEMINI_MODEL`)
 - `pyproject.toml` — Project configuration and dependencies
 # voice-assistant
+<img width="1917" height="953" alt="Screenshot from 2026-12-07 10-44-45" src="https://github.com/user-attachments/assets/de6182be-ce36-462e-bb3a-5aff7f92b8b6" />
