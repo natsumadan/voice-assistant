@@ -1,0 +1,21 @@
+[project]
+name = "voice-assistant"
+version = "0.1.0"
+description = "Voice AI assistant for handling appointments schedulling"
+authors = [
+    { name = "natsumadan", email = "madan.mohit209@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "loguru>=0.7.3",
+    "pipecat-ai-small-webrtc-prebuilt>=2.5.0",
+    "pipecat-ai[google,runner,silero,webrtc]>=1.18.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+voice-assistant = "voice_assistant:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
