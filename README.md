@@ -1,4 +1,4 @@
-# Care GP Voice Assistant
+#   GP Voice Assistant
 
 Real-time GP clinic voice agent built with **Pipecat (`PipelineWorker`)**, **Deepgram STT**, **Deterministic Red-Flag Guard**, **Gemini 2.5 Flash**, **Cartesia TTS**, **FastAPI + SQLite Mock Best Practice PMS**, **Outbox Retry Worker**, and **LangSmith (APAC)** telemetry.
 
