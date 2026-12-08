@@ -1,22 +1,16 @@
-# Voice Assistant
+# Care GP Voice Assistant
 
-Real-time voice agent built with [Pipecat](https://www.pipecat.ai/), `SmallWebRTCTransport`, and Google's **Gemini Live API**.
-
-## Prerequisites
-
-- Python 3.12+
-- [`uv`](https://docs.astral.sh/uv/)
-- A Google Gemini API key (`GOOGLE_API_KEY`)
+Real-time GP clinic voice agent built with **Pipecat (`PipelineWorker`)**, **Deepgram STT**, **Deterministic Red-Flag Guard**, **Gemini 2.5 Flash**, **Cartesia TTS**, **FastAPI + SQLite Mock Best Practice PMS**, **Outbox Retry Worker**, and **LangSmith (APAC)** telemetry.
 
 ## Setup
 
-1. Create your `.env` file from the template and add your API key:
+1. Copy `.env.example` to `.env` and fill in `DEEPGRAM_API_KEY`, `GOOGLE_API_KEY`, and `CARTESIA_API_KEY`:
 
    ```bash
    cp .env.example .env
    ```
 
-2. Dependencies are managed with `uv` (already installed in `.venv`). If you need to sync on another machine:
+2. Install/sync dependencies (already installed in `.venv`):
 
    ```bash
    uv sync
@@ -24,18 +18,32 @@ Real-time voice agent built with [Pipecat](https://www.pipecat.ai/), `SmallWebRT
 
 ## Run
 
-Start the development server with the WebRTC transport:
+1. **Start the Mock Best Practice PMS + Outbox Retry Worker** (Terminal 1):
+
+   ```bash
+   uv run python -m voice_assistant.pms
+   ```
+
+2. **Start the Pipecat WebRTC Voice Agent** (Terminal 2):
+
+   ```bash
+   uv run bot.py -t webrtc
+   ```
+
+3. Open **`http://localhost:7860/client/`** in a standard system browser (Chrome, Firefox, or Edge), allow microphone access, and click **Connect**.
+
+## Fault Injection Testing
+
+Toggle PMS faults at runtime via `/admin/fault` (`none`, `stall_2s`, `http_500`, `duplicate_retry`):
 
 ```bash
-uv run bot.py -t webrtc
+curl -X POST http://127.0.0.1:8000/admin/fault -H "Content-Type: application/json" -d '{"mode": "http_500"}'
+curl http://127.0.0.1:8000/admin/outbox
+curl -X POST http://127.0.0.1:8000/admin/fault -H "Content-Type: application/json" -d '{"mode": "none"}'
 ```
 
-Then open **`http://localhost:7860/client/`** (or the URL printed in the terminal) in your browser, click **Connect**, and start speaking.
+## Tests
 
-## Project Structure
-
-- `bot.py` — Pipecat pipeline (`SmallWebRTCTransport` + `GeminiLiveLLMService` + `LLMContextAggregatorPair`)
-- `.env.example` — Environment variable template (`GOOGLE_API_KEY`, `GEMINI_VOICE`, `GEMINI_MODEL`)
-- `pyproject.toml` — Project configuration and dependencies
-# voice-assistant
-<img width="1917" height="953" alt="Screenshot from 2026-12-07 10-44-45" src="https://github.com/user-attachments/assets/de6182be-ce36-462e-bb3a-5aff7f92b8b6" />
+```bash
+uv run pytest
+```
