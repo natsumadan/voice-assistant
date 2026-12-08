@@ -7,9 +7,10 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "langsmith>=0.16.9",
     "loguru>=0.7.3",
     "pipecat-ai-small-webrtc-prebuilt>=2.5.0",
-    "pipecat-ai[google,runner,silero,webrtc]>=1.18.0",
+    "pipecat-ai[cartesia,deepgram,google,runner,silero,webrtc]>=1.18.0",
     "python-dotenv>=1.2.4",
 ]
 
@@ -19,3 +20,9 @@ voice-assistant = "voice_assistant:main"
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
